@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>رسالة اعتذار رومانسية 🤍</title>
+  <!-- Google Fonts: خط عربي يدوي (Cairo للعنوان، وAmiri + Lateef للملمس اليدوي) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lateef:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== إعدادات عامة ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 30% 10%, #2c0a0f 0%, #0a0a0a 85%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cairo', 'Lateef', serif;
+      overflow-x: hidden;
+      position: relative;
+      padding: 1rem;
+      margin: 0;
+      direction: rtl;
+    }
+
+    /* خلفية زجاجية عامة */
+    .glass {
+      background: rgba(20, 5, 10, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(120, 30, 50, 0.25);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.6), inset 0 0 20px rgba(180, 60, 80, 0.1);
+      border-radius: 2.5rem;
+    }
+
+    /* الحاوية الرئيسية */
+    .main-container {
+      width: 100%;
+      max-width: 700px;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      animation: fadeInUp 1.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    /* العنوان الرئيسي */
+    .premium-title {
+      font-size: clamp(2.2rem, 8vw, 3.6rem);
+      font-weight: 800;
+      background: linear-gradient(180deg, #f9b8c4 0%, #b13a4b 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(240, 100, 130, 0.5));
+      text-align: center;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      margin-top: 0.5rem;
+      animation: softGlow 3s infinite alternate;
+    }
+
+    /* بطاقة العرض الرئيسية */
+    .card {
+      background: rgba(18, 6, 10, 0.5);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(140, 40, 60, 0.3);
+      border-radius: 3rem;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(160, 40, 60, 0.25);
+      width: 100%;
+      transition: all 0.4s ease;
+    }
+
+    /* زر الأساسي */
+    .primary-btn {
+      background: linear-gradient(135deg, #5f1a2a, #b13a4b);
+      border: none;
+      color: #fce4e8;
+      font-weight: 700;
+      font-size: 1.8rem;
+      padding: 1.2rem 2.8rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(190, 50, 70, 0.45), 0 0 25px rgba(255, 140, 160, 0.4);
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: fit-content;
+      margin: 1rem auto;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 180, 190, 0.35);
+      transform: scale(1);
+    }
+
+    .primary-btn:hover {
+      background: linear-gradient(135deg, #7a2335, #c94a5c);
+      box-shadow: 0 18px 35px rgba(230, 70, 90, 0.6), 0 0 35px #f590a5;
+      transform: scale(1.03);
+    }
+
+    /* رسالة الاعتذار */
+    .apology-message {
+      font-family: 'Lateef', 'Cairo', cursive;
+      font-size: 1.5rem;
+      line-height: 2.3rem;
+      color: #f3d4da;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      white-space: pre-wrap;
+      word-break: break-word;
+      text-align: right;
+      margin: 1.5rem 0;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1.2rem;
+      border-radius: 2rem;
+      border-right: 4px solid #b13a4b;
+      direction: rtl;
+    }
+
+    /* أزرار الخيارات */
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .forgive-btn, .angry-btn {
+      border: none;
+      font-weight: 700;
+      font-size: 1.7rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(12px);
+      background: rgba(20, 5, 8, 0.6);
+      border: 1px solid rgba(180, 70, 85, 0.45);
+      color: #f7d7de;
+    }
+
+    .forgive-btn {
+      background: linear-gradient(135deg, #832b3a, #b33a4b);
+      box-shadow: 0 0 25px rgba(210, 70, 95, 0.6);
+    }
+
+    .forgive-btn:hover {
+      background: #c44a5c;
+      box-shadow: 0 0 40px #f2849c;
+    }
+
+    .angry-btn {
+      background: rgba(45, 15, 20, 0.75);
+      border-color: #6b3a44;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    /* رسالة الاحتفال */
+    .celebration-message {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffc1cc, #e34760);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px #ff5e7a);
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    /* توقيع */
+    .signature {
+      color: #ad8b92;
+      font-size: 1rem;
+      margin-top: 2rem;
+      opacity: 0.8;
+      letter-spacing: 2px;
+      text-align: center;
+      border-top: 1px solid rgba(180, 80, 100, 0.35);
+      padding-top: 1.2rem;
+      width: 100%;
+    }
+
+    /* قلوب متساقطة */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .falling-heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall linear infinite;
+      opacity: 0.7;
+      color: #e7516c;
+      text-shadow: 0 0 15px #f2849c;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes softGlow {
+      0% { filter: drop-shadow(0 0 12px #c94a5c); }
+      100% { filter: drop-shadow(0 0 25px #f2849c); }
+    }
+
+    /* مخفي */
+    .hidden {
+      display: none !important;
+    }
+
+    /* تأثيرات إضافية */
+    .firework-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: #f2849c;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999;
+      animation: explode 0.8s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.5rem;
+      }
+      .apology-message {
+        font-size: 1.2rem;
+        line-height: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- حاوية القلوب المتساقطة -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- الواجهة الرئيسية -->
+  <div class="main-container" id="mainContainer">
+    <h1 class="premium-title">عمري ما هقدر اسيبك زعلانة❣️</h1>
+
+    <!-- الزر الأساسي -->
+    <button class="primary-btn" id="mainButton">اضغطي هنا 😔</button>
+
+    <!-- منطقة الرسالة (مخفية بداية) -->
+    <div id="messageCard" class="card hidden" style="margin-top: 1rem;">
+      <div class="apology-message" id="apologyText"></div>
+      
+      <!-- أزرار الصلح -->
+      <div class="options-row" id="optionsRow" style="display: none;">
+        <button class="forgive-btn" id="forgiveButton">مسامحاك 🤍</button>
+        <button class="angry-btn" id="angryButton">لا خاصم 😒</button>
+      </div>
+      
+      <!-- رسالة الاحتفال المخفية -->
+      <div id="celebrationMessage" class="celebration-message hidden">
+        كنت واثق اني م ههون عليكي 🤍
+      </div>
+    </div>
+
+    <!-- توقيع -->
+    <div class="signature">made with body</div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- النص الكامل للرسالة ----------
+      const fullMessage = `بصفتي (صفة لا يعلمها إلا الله)…
+وبكامل قوايا العقلية والنفسية، ومن غير أي ضغوط خارجية أو تهديد بالسلاح الأبيض 😔
+
+أقرّ أنا/ عبدالله السيد، الشهير بـ بودي… أو زي ما حضرتكِ بتحبي تقولي: بوده 🌚
+إني أتقدّم باعتذار رسمي، واضح، وصريح، عن الخطأ الجسيم، الفادح، المزلزل للعلاقات الإنسانية… والمتمثل في كتابة اسم سيادتكم غلط 😭
+
+وأحب أوضح للمحكمة الموقرة إني والله ما نسيت اسمك خالص مالص، دي سقطة تاريخية لا تعبّر عن مشاعري ولا عن قوة الملاحظة عندي اللي كانت في إجازة وقتها 😔
+
+كما أؤكد لسيادتكم إني — والمصحف — م نسوانجي، وإن كل الاتهامات المتداولة ما هي إلا شائعات مغرضة هدفها تشويه صورتي أمام دندونة الموقرة 😭
+
+وعليه، نتقدّم بخالص الاعتذار إلى دندونة، سائلين المولى عز وجل أن يسامحنا على ما بدر منا، وألا يتم إصدار قرار بالحظر أو التجاهل أو الرد البارد 🙏
+
+وتفضّلوا بقبول فائق الحب، والندم، والرغبة في الصلح 😔🤍`;
+
+      // عناصر DOM
+      const mainButton = document.getElementById('mainButton');
+      const messageCard = document.getElementById('messageCard');
+      const apologyText = document.getElementById('apologyText');
+      const optionsRow = document.getElementById('optionsRow');
+      const forgiveButton = document.getElementById('forgiveButton');
+      const angryButton = document.getElementById('angryButton');
+      const celebrationMessage = document.getElementById('celebrationMessage');
+      const heartsContainer = document.getElementById('heartsContainer');
+
+      // ---------- إنشاء قلوب متساقطة ----------
+      function createFallingHearts() {
+        const heartColors = ['#f2849c', '#b13a4b', '#e7516c', '#d95b6b', '#f9b8c4'];
+        for (let i = 0; i < 28; i++) {
+          const heart = document.createElement('div');
+          heart.classList.add('falling-heart');
+          heart.innerHTML = ['❤️', '🩷', '♥️', '💗'][Math.floor(Math.random() * 4)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+          heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+          heart.style.animationDelay = Math.random() * 8 + 's';
+          heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+          heartsContainer.appendChild(heart);
+        }
+      }
+      createFallingHearts();
+
+      // ---------- ظهور تدريجي للنص (تأثير كتابة) ----------
+      async function typewriterEffect(element, text, speed = 25) {
+        element.textContent = '';
+        for (let i = 0; i < text.length; i++) {
+          element.textContent += text.charAt(i);
+          await new Promise(resolve => setTimeout(resolve, speed));
+        }
+      }
+
+      // ---------- عرض الرسالة والبطاقة ----------
+      async function showApologyMessage() {
+        // إظهار البطاقة بأنيميشن
+        messageCard.classList.remove('hidden');
+        messageCard.style.animation = 'fadeInUp 0.6s ease forwards';
+        
+        // تفريغ النص وبدء الكتابة
+        await typewriterEffect(apologyText, fullMessage, 18);
+        
+        // إظهار أزرار الخيارات بعد انتهاء الكتابة
+        optionsRow.style.display = 'flex';
+        optionsRow.style.animation = 'fadeInUp 0.5s ease';
+      }
+
+      // ---------- الضغط على الزر الأساسي ----------
+      mainButton.addEventListener('click', function(e) {
+        // إخفاء الزر بعد الضغط (اختياري)
+        mainButton.style.display = 'none';
+        showApologyMessage();
+      });
+
+      // ---------- احتفال كامل (العاب نارية + قلوب + confetti) ----------
+      function triggerCelebration() {
+        // إظهار رسالة الاحتفال
+        celebrationMessage.classList.remove('hidden');
+        
+        // تأثيرات الألعاب النارية / sparkles
+        for (let i = 0; i < 35; i++) {
+          setTimeout(() => {
+            createFireworkParticle();
+          }, i * 30);
+        }
+        
+        // إضافة قلوب إضافية متطايرة
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const floatingHeart = document.createElement('div');
+            floatingHeart.innerHTML = '🤍';
+            floatingHeart.style.position = 'fixed';
+            floatingHeart.style.left = Math.random() * 90 + '%';
+            floatingHeart.style.top = '90%';
+            floatingHeart.style.fontSize = '2.5rem';
+            floatingHeart.style.zIndex = '9999';
+            floatingHeart.style.pointerEvents = 'none';
+            floatingHeart.style.animation = 'fall 1.5s ease-out forwards';
+            document.body.appendChild(floatingHeart);
+            setTimeout(() => floatingHeart.remove(), 1600);
+          }, i * 25);
+        }
+      }
+
+      function createFireworkParticle() {
+        const particle = document.createElement('div');
+        particle.classList.add('firework-particle');
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 70 + '%';
+        particle.style.background = ['#f2849c', '#b13a4b', '#ffb6c1', '#e7516c'][Math.floor(Math.random()*4)];
+        particle.style.width = (Math.random() * 10 + 5) + 'px';
+        particle.style.height = particle.style.width;
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 800);
+      }
+
+      // ---------- زر المسامحة ----------
+      forgiveButton.addEventListener('click', function() {
+        // إخفاء الأزرار مؤقتاً
+        optionsRow.style.display = 'none';
+        triggerCelebration();
+      });
+
+      // ---------- زر "لا خاصم" يهرب ----------
+      function moveAngryButton(button) {
+        const maxX = window.innerWidth - button.offsetWidth - 20;
+        const maxY = window.innerHeight - button.offsetHeight - 20;
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+        
+        button.style.position = 'fixed';
+        button.style.left = randomX + 'px';
+        button.style.top = randomY + 'px';
+        button.style.zIndex = '999';
+        button.style.transition = 'all 0.2s ease-out';
+      }
+
+      // التعامل مع الماوس واللمس (للهاتف)
+      angryButton.addEventListener('mouseenter', function(e) {
+        moveAngryButton(angryButton);
+      });
+      
+      angryButton.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        moveAngryButton(angryButton);
+      });
+
+      // أيضاً عند محاولة النقر يهرب
+      angryButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        moveAngryButton(angryButton);
+      });
+
+      // ضمان عدم تثبيت الزر في مكانه عند التمرير
+      window.addEventListener('resize', () => {
+        if (angryButton.style.position === 'fixed') {
+          moveAngryButton(angryButton);
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
